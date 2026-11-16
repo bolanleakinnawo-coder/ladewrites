@@ -412,8 +412,11 @@
           <option value="Memory Frame" data-price="12000">
             Memory Frame — ₦12,000
           </option>
-          <option value="Polaroid Pocket" data-price="2000">
-            Polaroid Pocket — ₦2,000 per piece
+          <option value="Photocard Pictures" data-price="2000">
+            Photocard Pictures — ₦2,000 per piece
+          </option>
+          <option value="Polaroid Pictures" data-price="3500">
+            Polaroid Pictures 🤎 — ₦3,500 per piece
           </option>
           <option value="Love Jar" data-price="15000">
             Love Jar — ₦15,000
@@ -697,11 +700,11 @@
           </div>
         </div>
 
-        <!-- POLAROID POCKET -->
+        <!-- PHOTOCARD PICTURES -->
         <div class="dfield" id="df-pocket-qty">
           <div class="fg">
             <label
-              >How many Polaroids would you like to order?
+              >How many Photocard Pictures would you like to order?
               <span class="required-star">*</span></label
             >
             <div class="qty-row">
@@ -727,10 +730,58 @@
         </div>
         <div class="dfield" id="df-pocket-date">
           <div class="fg">
-            <label>Date to write on the Polaroid</label>
+            <label>Date to write on the Photocard</label>
             <input
               type="text"
               id="fPocketDate"
+              placeholder="e.g. Dec 25, 2024 | The day we met"
+            />
+            <small style="font-size: 0.7rem; color: var(--brown-4)"
+              >This date will be written on each Photocard</small
+            >
+          </div>
+        </div>
+        <div class="dfield" id="df-pocket-pics">
+          <div class="info-note">
+            📸 Please send your photos to Lade on WhatsApp after booking. She'll
+            confirm receipt.
+          </div>
+        </div>
+
+        <!-- POLAROIDS -->
+        <div class="dfield" id="df-polaroids-qty">
+          <div class="fg">
+            <label
+              >How many Polaroid Pictures would you like to order?
+              <span class="required-star">*</span></label
+            >
+            <div class="qty-row">
+              <span class="qty-label">Qty:</span>
+              <button
+                class="qty-btn"
+                onclick="polaroidsQtyChange(-1)"
+                type="button"
+              >
+                −
+              </button>
+              <span class="qty-val" id="polaroidsQtyVal">1</span>
+              <button
+                class="qty-btn"
+                onclick="polaroidsQtyChange(1)"
+                type="button"
+              >
+                +
+              </button>
+              <span class="qty-total" id="polaroidsQtyTotal"></span>
+            </div>
+          </div>
+        </div>
+        <div class="dfield" id="df-polaroids-date">
+          <div class="fg">
+            <label>Date to write on the Polaroid</label>
+            <input
+              type="text"
+              id="fPolaroidsDate"
               placeholder="e.g. Dec 25, 2024 | The day we met"
             />
             <small style="font-size: 0.7rem; color: var(--brown-4)"
@@ -738,7 +789,7 @@
             >
           </div>
         </div>
-        <div class="dfield" id="df-pocket-pics">
+        <div class="dfield" id="df-polaroids-pics">
           <div class="info-note">
             📸 Please send your photos to Lade on WhatsApp after booking. She'll
             confirm receipt.
@@ -964,6 +1015,109 @@
       <p class="m-note">You'll be taken to WhatsApp to confirm your booking</p>
     </div>
 
+    <!-- WhatsApp fallback (shows if WhatsApp doesn't open by itself) -->
+    <div
+      id="waFallback"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(28, 13, 4, 0.72);
+        align-items: center;
+        justify-content: center;
+        padding: 1.2rem;
+      "
+    >
+      <div
+        style="
+          background: var(--cream);
+          border-radius: 18px;
+          max-width: 420px;
+          width: 100%;
+          padding: 1.8rem 1.4rem;
+          text-align: center;
+          font-family: var(--f-body);
+          color: var(--brown);
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        "
+      >
+        <div style="font-size: 2.2rem; color: #25d366">
+          <i class="fab fa-whatsapp"></i>
+        </div>
+        <h3 style="font-family: var(--f-display); margin: 0.4rem 0 0.5rem">
+          Almost done ✦
+        </h3>
+        <p style="font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.2rem">
+          We're opening WhatsApp so you can send your booking to Lade. If it
+          doesn't open, tap the button below.
+        </p>
+        <a
+          id="waOpenBtn"
+          href="#"
+          style="
+            display: block;
+            background: #25d366;
+            color: #fff;
+            text-decoration: none;
+            font-family: var(--f-ui);
+            font-weight: 700;
+            padding: 0.95rem;
+            border-radius: 40px;
+            margin-bottom: 0.7rem;
+          "
+          ><i class="fab fa-whatsapp"></i> Open WhatsApp &amp; Send</a
+        >
+        <button
+          id="waCopyBtn"
+          type="button"
+          onclick="copyBooking()"
+          style="
+            display: block;
+            width: 100%;
+            background: none;
+            border: 1.5px solid var(--brown);
+            color: var(--brown);
+            font-family: var(--f-ui);
+            font-weight: 600;
+            padding: 0.85rem;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-bottom: 0.7rem;
+          "
+        >
+          Copy my booking details
+        </button>
+        <a
+          id="waChatBtn"
+          href="#"
+          style="
+            display: block;
+            font-family: var(--f-ui);
+            font-size: 0.8rem;
+            color: var(--brown-3);
+            margin-bottom: 0.9rem;
+          "
+          >Or chat Lade directly on WhatsApp (+234 708 429 1183)</a
+        >
+        <button
+          type="button"
+          onclick="hideWAFallback()"
+          style="
+            background: none;
+            border: none;
+            font-family: var(--f-ui);
+            font-size: 0.75rem;
+            color: var(--brown-4);
+            cursor: pointer;
+            text-decoration: underline;
+          "
+        >
+          Go back and edit my booking
+        </button>
+      </div>
+    </div>
+
     <script>
       // ─── Offering config ───────────────────────────────────────────────
       // Each offering lists which dynamic field IDs to show
@@ -1078,8 +1232,8 @@
           requireRecipient: "df-frame-recipient",
           requireFrameDate: true,
         },
-        "Polaroid Pocket": {
-          title: "Polaroid Details",
+        "Photocard Pictures": {
+          title: "Photocard Details",
           fields: [
             "df-pocket-qty",
             "df-pocket-date",
@@ -1087,6 +1241,16 @@
             "df-extra",
           ],
           requireQty: "pocket",
+        },
+        "Polaroid Pictures": {
+          title: "Polaroid Pictures Details",
+          fields: [
+            "df-polaroids-qty",
+            "df-polaroids-date",
+            "df-polaroids-pics",
+            "df-extra",
+          ],
+          requireQty: "polaroids",
         },
 
         "Write a Letter Yourself — Wax Seal Kit": {
@@ -1155,6 +1319,14 @@
       let selfLetterQty = 1;
 
       const POCKET_PRICE = 2000;
+      let polaroidsQty = 1;
+      // Price per Polaroid — read from the <option data-price> so it only
+      // needs changing in one place.
+      const POLAROIDS_PRICE = parseInt(
+        document.querySelector('#fOffering option[value="Polaroid Pictures"]').dataset
+          .price,
+        10,
+      );
       const CHOC_PRICE = 4000;
 
       function renderSelfLetterQty() {
@@ -1184,6 +1356,12 @@
       // Alias
       if (offeringParam === "Memory Book")
         offeringParam = "Vintage Memory Book";
+      if (offeringParam === "Polaroid Pictures 🤎")
+        offeringParam = "Polaroid Pictures";
+      if (offeringParam === "Polaroids")
+        offeringParam = "Polaroid Pictures";
+      if (offeringParam === "Polaroid Pocket")
+        offeringParam = "Photocard Pictures";
 
       window.addEventListener("DOMContentLoaded", () => {
         if (offeringParam) {
@@ -1191,13 +1369,18 @@
           sel.value = offeringParam;
         }
         // Qty from URL for quantity-based offerings
-        if (offeringParam === "Polaroid Pocket" && qtyParam) {
+        if (offeringParam === "Photocard Pictures" && qtyParam) {
           const q = parseInt(qtyParam, 10);
           if (!isNaN(q) && q > 0) {
             pocketQty = q;
             renderPocketQty();
           }
         }
+        if (offeringParam === "Polaroid Pictures" && qtyParam) {
+          const q = parseInt(qtyParam, 10);
+          if (!isNaN(q) && q > 0) polaroidsQty = q;
+        }
+        renderPolaroidsQty();
         updateOffering();
       });
 
@@ -1260,11 +1443,13 @@
         const rawPrice = opt ? opt.dataset.price : "";
         if (rawPrice) {
           const count =
-            offering === "Polaroid Pocket"
+            offering === "Photocard Pictures"
               ? pocketQty
-              : offering === "Write a Letter Yourself"
-                ? selfLetterQty
-                : 1;
+              : offering === "Polaroid Pictures"
+                ? polaroidsQty
+                : isSelfLetter(offering)
+                  ? selfLetterQty
+                  : 1;
           mPrice.textContent =
             "₦" + formatNaira(parseInt(rawPrice, 10) * count);
           mPrice.style.display = "inline-block";
@@ -1293,6 +1478,17 @@
       function pocketQtyChange(d) {
         pocketQty = Math.max(1, pocketQty + d);
         renderPocketQty();
+      }
+
+      function renderPolaroidsQty() {
+        document.getElementById("polaroidsQtyVal").textContent = polaroidsQty;
+        document.getElementById("polaroidsQtyTotal").textContent =
+          "= ₦" + formatNaira(polaroidsQty * POLAROIDS_PRICE);
+        updateOffering();
+      }
+      function polaroidsQtyChange(d) {
+        polaroidsQty = Math.max(1, polaroidsQty + d);
+        renderPolaroidsQty();
       }
 
       function renderChocQty() {
@@ -1450,12 +1646,24 @@
         lines.push("*Offering:* " + offering);
 
         // Offering-specific details
-        if (offering === "Polaroid Pocket") {
+        if (offering === "Photocard Pictures") {
           lines.push("*Quantity:* " + pocketQty);
           lines.push("*Total:* ₦" + formatNaira(pocketQty * POCKET_PRICE));
+          if (val("fPocketDate"))
+            lines.push("*Date on photocard:* " + val("fPocketDate"));
+          lines.push("*Photos:* To be sent on WhatsApp after booking");
+        }
+        if (offering === "Polaroid Pictures") {
+          lines.push("*Quantity:* " + polaroidsQty);
+          lines.push(
+            "*Total:* ₦" + formatNaira(polaroidsQty * POLAROIDS_PRICE),
+          );
+          if (val("fPolaroidsDate"))
+            lines.push("*Date on polaroid:* " + val("fPolaroidsDate"));
+          lines.push("*Photos:* To be sent on WhatsApp after booking");
         }
 
-        if (offering === "Write a Letter Yourself") {
+        if (isSelfLetter(offering)) {
           lines.push("*Quantity:* " + selfLetterQty);
           lines.push(
             "*Total:* ₦" + formatNaira(selfLetterQty * selfLetterPrice()),
@@ -1495,8 +1703,8 @@
             "Scroll Letter",
             "Letter Polaroid",
             "Music Scan & Vintage Letter",
-            "Write a Letter Yourself",
-          ].includes(offering)
+          ].includes(offering) ||
+          isSelfLetter(offering)
         ) {
           const occ = val("fOccasion");
           if (occ) lines.push("*Occasion:* " + occ);
@@ -1585,10 +1793,79 @@
         lines.push("", "_— Sent from LadeWrites booking form_");
 
         const msg = lines.filter((l) => l !== null).join("\n");
-        const waUrl =
-          "https://wa.me/2347084291183?text=" + encodeURIComponent(msg);
-        // If the browser blocks the new tab, open WhatsApp in this tab instead
-        if (!window.open(waUrl, "_blank")) window.location.href = waUrl;
+        openWhatsApp(msg);
+      }
+
+      // ─── WhatsApp hand-off ────────────────────────────────────────────
+      // Old code used window.open(wa.me, "_blank"). Inside Instagram /
+      // Facebook / TikTok in-app browsers (and some iPhones) that opens an
+      // empty tab and the customer is left staring at a blank page.
+      // Now we: 1) save the booking, 2) show a fallback screen with a
+      // big "Open WhatsApp" button + "Copy booking", 3) go to WhatsApp in
+      // the SAME tab via api.whatsapp.com (no wa.me redirect hop).
+      const WA_NUMBER = "2347084291183";
+
+      function waLink(msg) {
+        return (
+          "https://api.whatsapp.com/send?phone=" +
+          WA_NUMBER +
+          "&text=" +
+          encodeURIComponent(msg)
+        );
+      }
+
+      function openWhatsApp(msg) {
+        try {
+          localStorage.setItem("ladeLastBooking", msg);
+        } catch (e) {}
+        const url = waLink(msg);
+        showWAFallback(msg, url);
+        // Small delay so the fallback screen paints first; if WhatsApp
+        // doesn't open, the customer still has buttons to finish booking.
+        setTimeout(() => {
+          window.location.href = url;
+        }, 350);
+      }
+
+      function showWAFallback(msg, url) {
+        const box = document.getElementById("waFallback");
+        document.getElementById("waOpenBtn").href = url;
+        document.getElementById("waChatBtn").href =
+          "https://api.whatsapp.com/send?phone=" + WA_NUMBER;
+        box.dataset.msg = msg;
+        box.style.display = "flex";
+      }
+
+      function hideWAFallback() {
+        document.getElementById("waFallback").style.display = "none";
+      }
+
+      function copyBooking() {
+        const msg = document.getElementById("waFallback").dataset.msg || "";
+        const done = () => {
+          const b = document.getElementById("waCopyBtn");
+          b.textContent = "Copied ✓ — paste it in Lade's WhatsApp chat";
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(msg).then(done, () => legacyCopy(msg, done));
+        } else legacyCopy(msg, done);
+      }
+      function legacyCopy(msg, done) {
+        const t = document.createElement("textarea");
+        t.value = msg;
+        t.setAttribute("readonly", "");
+        t.style.position = "fixed";
+        t.style.opacity = "0";
+        document.body.appendChild(t);
+        t.select();
+        t.setSelectionRange(0, msg.length);
+        try {
+          document.execCommand("copy");
+          done();
+        } catch (e) {
+          alert("Please copy your booking manually:\n\n" + msg);
+        }
+        document.body.removeChild(t);
       }
     </script>
   </body>

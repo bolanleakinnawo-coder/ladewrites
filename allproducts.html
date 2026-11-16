@@ -67,10 +67,16 @@
         "A little way to keep your favourite moments close. Choose your favourite Polaroid memories and let us turn them into a keepsake you can hold onto for years to come.",
       ],
       [
-        "Polaroid Pocket",
+        "Photocard Pictures",
         "₦2,000 per piece",
         ["POLA 1.jpeg", "POLA 2.jpeg"],
-        "A small, sweet polaroid pocket — compact, but enormous in feeling. The perfect gesture when you want to say something real without saying too much.",
+        "A small, sweet photocard picture — compact, but enormous in feeling. The perfect gesture when you want to say something real without saying too much.",
+      ],
+      [
+        "Polaroid Pictures 🤎",
+        "₦3,500 per piece",
+        ["polaroid 1.jpeg", "polaroid 2.jpeg", "polaroid 3.jpeg"],
+        "Little moments, beautifully preserved. Our Polaroid pictures turn your favourite memories into timeless keepsakes you can hold, cherish and revisit. A perfect little addition to your handwritten letters, because some memories deserve more than just a spot in your gallery. ✨",
       ],
       [
         "Scroll Letter",
@@ -170,7 +176,9 @@
       "Letter Polaroid": "gift romantic love photo memory anniversary keepsake",
       "Polaroid Frame":
         "gift favourite favorite photos pictures memories keepsake framed polaroids",
-      "Polaroid Pocket": "gift photo picture memory small keepsake",
+      "Photocard Pictures":
+        "gift photo picture photocard card memory small keepsake polaroid pocket",
+      "Polaroid Pictures 🤎": "gift photo picture polaroid instant print memory keepsake",
       "Scroll Letter": "gift romantic dramatic long letter keepsake",
       "Love Jar": "gift romantic love self love notes manifestation decor",
       "Vintage Memory Book":
@@ -219,6 +227,7 @@
           article.className = "catalog-card";
           article.innerHTML = `
         <div class="catalog-gallery" id="${galleryId}">
+          ${images.length ? "" : `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:var(--brown-4);font-family:var(--f-ui);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;background:var(--sand-2)"><span style="font-size:2.4rem;opacity:.4">📸</span>Photos coming soon</div>`}
           ${images.map((image, index) => `<img class="catalog-slide ${index === 0 ? "active" : ""}" src="${image}" alt="${name} ${index + 1}">`).join("")}
           ${images.length > 1 ? `<button class="catalog-prev" aria-label="Previous image">‹</button><button class="catalog-next" aria-label="Next image">›</button><div class="catalog-dots">${images.map((_, index) => `<button class="catalog-dot ${index === 0 ? "active" : ""}" aria-label="Show image ${index + 1}"></button>`).join("")}</div><span class="catalog-count">1 / ${images.length}</span>` : ""}
         </div>
