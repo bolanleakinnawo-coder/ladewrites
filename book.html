@@ -399,8 +399,8 @@
           <option value="Scroll Letter" data-price="9500">
             Scroll Letter — ₦9,500
           </option>
-          <option value="Letter Polaroid" data-price="13500">
-            Letter Polaroid — ₦13,500
+          <option value="Letter Polaroid" data-price="15000">
+            Letter Polaroid — ₦15,000
           </option>
           <option value="Polaroid Frame" data-price="9500">
             Polaroid Frame — ₦9,500
@@ -1323,8 +1323,8 @@
       // Price per Polaroid — read from the <option data-price> so it only
       // needs changing in one place.
       const POLAROIDS_PRICE = parseInt(
-        document.querySelector('#fOffering option[value="Polaroid Pictures"]').dataset
-          .price,
+        document.querySelector('#fOffering option[value="Polaroid Pictures"]')
+          .dataset.price,
         10,
       );
       const CHOC_PRICE = 4000;
@@ -1358,8 +1358,7 @@
         offeringParam = "Vintage Memory Book";
       if (offeringParam === "Polaroid Pictures 🤎")
         offeringParam = "Polaroid Pictures";
-      if (offeringParam === "Polaroids")
-        offeringParam = "Polaroid Pictures";
+      if (offeringParam === "Polaroids") offeringParam = "Polaroid Pictures";
       if (offeringParam === "Polaroid Pocket")
         offeringParam = "Photocard Pictures";
 
@@ -1847,7 +1846,9 @@
           b.textContent = "Copied ✓ — paste it in Lade's WhatsApp chat";
         };
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(msg).then(done, () => legacyCopy(msg, done));
+          navigator.clipboard
+            .writeText(msg)
+            .then(done, () => legacyCopy(msg, done));
         } else legacyCopy(msg, done);
       }
       function legacyCopy(msg, done) {
